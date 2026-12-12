@@ -19,7 +19,13 @@
 \RequirePackage{listings}
 \RequirePackage{lipsum}
 \RequirePackage[export]{adjustbox}
-\RequirePackage[francais]{babel}    % Pour la langue française
+% Prefer French typography and hyphenation when the language pack is installed.
+\IfFileExists{french.ldf}{%
+    \RequirePackage[french]{babel}%
+}{%
+    \RequirePackage{babel}%
+    \babelprovide[import,main]{french}%
+}
 \RequirePackage{graphicx}
 \RequirePackage{hyperref}
 \RequirePackage{ragged2e}
@@ -55,7 +61,7 @@
 \renewcommand\listfigurename{Listing of figures}
 \raggedright
 
-\RequirePackage{pdfsync} %do pdf synchronization [andy]
+% Use XeLaTeX with -synctex=1 for source synchronization.
 
 \usepackage[closeFloats, noSeparatorLine]{fltpage} %use the custom modified fltpage package
 \RequirePackage{afterpage}  
@@ -68,7 +74,7 @@
 \nobibliography*        
 
 \RequirePackage{lettrine} % big letter at start of chapter
-\RequirePackage[width=16cm, a4paper]{geometry}
+\RequirePackage[width=16cm, a4paper, headheight=15pt]{geometry}
 
 \RequirePackage{fancyhdr} 
 \pagestyle{plain} % options: empty , plain , fancy
@@ -82,8 +88,9 @@
 %\raggedright
 
 \parindent 12pt
+\setlength{\emergencystretch}{2em}
 \RequirePackage{mathspec}
-% use Arno Pro instead of standard LaTeX fonts
+% Use the bundled Arial fonts for text and mathematics.
 \setmathsfont(Digits,Latin,Greek)[
 Path = fonts/,Extension = .ttf,
 UprightFont=Arial-Regular,
@@ -168,39 +175,29 @@ BoldItalicFont=Arial-BoldItalic
 \def\decologo#1{\gdef\@decologo{#1}}
 \def\documenttype#1{\gdef\@documenttype{#1}}
 
-\fancypagestyle{firstpage}
-
-{
-    \renewcommand{\headrulewidth}{0pt}%
-    \fancyhf{}
-    \fancyhead[R]{\@decologo}% Your logo/image
-    \fancyhead[L]{
-        \@degreemonth\ \@degreeyear \\
+% Keep cover artwork in the page body. Large logos in a running header
+% can be clipped by the page margins or omitted by newer fancyhdr versions.
+\renewcommand{\maketitle}{%
+    \thispagestyle{empty}%
+    \begingroup
+    \singlespacing
+    \noindent
+    \begin{minipage}[t]{0.29\textwidth}
+        \raggedright
+        \@degreemonth\ \@degreeyear\par
         \vspace{15pt}
         \theauthor
-	}
-    \fancyfoot[L]{\@schoollogo}% Your logo/image
-    \fancyfoot[R]{\@enterpriselogo}% Your logo/image
+    \end{minipage}%
+    \hfill\raisebox{-\height}{\@decologo}\par
+    \vfill
+    {\noindent\Huge\color{IMTA-Green}\bfseries\thetitle\par}
+    \vspace{15pt}
+    {\noindent\Large\color{gray}\@documenttype\par
+     \vspace{10pt}\noindent\@department\par}
+    \vfill
+    \noindent\@schoollogo\hfill\@enterpriselogo\par
+    \endgroup
 }
-
-\renewcommand{\maketitle}{
-	\singlespacing
-	\thispagestyle{firstpage}
-	\renewcommand{\headrulewidth}{0pt}
-	\begin{flushleft}
-	\vspace*{320pt}
-	\Huge \textcolor{IMTA-Green}{\textbf{\thetitle}} \normalsize \\
-	\vspace{15pt}
-	\textcolor{gray}{
-	\Large
-	\@documenttype \\
-	\vspace{10pt}
-    \@department\\
-	}
-	\end{flushleft} 
-	\vspace*{\fill}
-}
-
 
 \newcommand{\copyrightpage}{
 	\newpage \thispagestyle{empty} \vspace*{\fill}
@@ -216,7 +213,6 @@ BoldItalicFont=Arial-BoldItalic
 \newcommand{\abstractpage}{
 	\newpage
 	\pagenumbering{roman}
-	\setlength{\headheight}{0pt} 
 	\setcounter{page}{3}
 	\thispagestyle{fancy}
 	\rhead{\@author}
@@ -226,9 +222,9 @@ BoldItalicFont=Arial-BoldItalic
 	\vspace*{15pt}
 	\sc Abstract \\ \rm
 	\end{center}
-	\doublespace 
+	\begin{doublespace}
 	\input{frontmatter/abstract}
-	\doublespace 
+	\end{doublespace}
 	\newpage \lhead{} \rhead{}
 	\cfoot{\thepage}
 	\onehalfspacing
