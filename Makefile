@@ -1,7 +1,6 @@
-.PHONY: report
+.PHONY: report test
 report:
-	xelatex -no-shell-escape -halt-on-error -interaction=nonstopmode report.tex
-	bibtex report
-	makeglossaries report
-	xelatex -no-shell-escape -halt-on-error -interaction=nonstopmode report.tex
-	xelatex -no-shell-escape -halt-on-error -interaction=nonstopmode report.tex
+	sh build-report.sh
+
+test:
+	sh test-build.sh

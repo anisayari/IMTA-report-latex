@@ -175,6 +175,11 @@ BoldItalicFont=Arial-BoldItalic
 \def\decologo#1{\gdef\@decologo{#1}}
 \def\documenttype#1{\gdef\@documenttype{#1}}
 
+% Artwork is optional for drafts and reports without an industry partner.
+\schoollogo{}
+\enterpriselogo{}
+\decologo{}
+
 % Keep cover artwork in the page body. Large logos in a running header
 % can be clipped by the page margins or omitted by newer fancyhdr versions.
 \renewcommand{\maketitle}{%
@@ -188,14 +193,15 @@ BoldItalicFont=Arial-BoldItalic
         \vspace{15pt}
         \theauthor
     \end{minipage}%
-    \hfill\raisebox{-\height}{\@decologo}\par
+    \hfill\raisebox{-\height}{\adjustbox{max width=.69\textwidth,max totalheight=.38\textheight}{\@decologo}}\par
     \vfill
     {\noindent\Huge\color{IMTA-Green}\bfseries\thetitle\par}
     \vspace{15pt}
     {\noindent\Large\color{gray}\@documenttype\par
      \vspace{10pt}\noindent\@department\par}
     \vfill
-    \noindent\@schoollogo\hfill\@enterpriselogo\par
+    \noindent\adjustbox{max width=.48\textwidth,max totalheight=.15\textheight}{\@schoollogo}%
+    \hfill\adjustbox{max width=.48\textwidth,max totalheight=.15\textheight}{\@enterpriselogo}\par
     \endgroup
 }
 

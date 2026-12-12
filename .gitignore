@@ -13,3 +13,4 @@ figures/mckaylogo.png
 *.synctex.gz
 *.toc
 /report.pdf
+/report-build.*/
